@@ -1,126 +1,36 @@
-<h2 align="center">Supporting Laravel-vue-datatable</h2>
+# Vue Datatable
 
-- [Become sponsor on Patreon](https://www.patreon.com/yazan_alnughnugh).
-- [One-time donation via crypto-currencies](https://github.com/yazan-alnugnugh/laravel-datatable/blob/master/_docs/Donations/crypto/index.md).
+A Vue 2 component for server-side search, sorting, pagination, selection and deletion. Use a bundler with Vue single-file component support.
 
-
-# Introduction
-
-<p align="center">
-    <img src="art/intro-image.png" alt="laravel-vue-datatable intro image">
-</p>
-
-**if you want to create DataTable easy and quickly with crazy features, this package is for you.**
-
-These two Laravel packages are for making easy and quickly DataTable for your work with several features like:
-- Searching 
-- Sorting
-- Adding New Relations
-- Support for astrotomic/laravel-translatable Package: Seamlessly integrate with the astrotomic/laravel-translatable package for - multilingual support.
-- Multiple Selections
-- Delete/Delete All
-- Restructuring Data
-- Permission Access
-- Response Notifications for Events
-- Pagination
-
-The goal is to create Datatable in easy way using ajax,
- with interesting features, just with little steps, you can create it
-
-## Official Documentation
-
- Documentation for Laravel Vue Datatable can be found here  [here](https://packages.tourismcaravan.com/docs/2/data-table)
-
-## Demo
-
- [DataTable Demo](https://packages.tourismcaravan.com/data-table)
-
-
-
-## Quick Example
-
-### **Start create Grid Class**
-
-```php
-// app/DataGrid/PostGrid.php
-
-namespace App\\DataGrid;
-
-use Yazan\DataTable\Mysql\Eloquent\Eloquent;
-
-class PostGrid
-{
-	use Eloquent;
-
-    public $model = "App\\Models\\Post";
-
-}
-
+```sh
+npm install @yazan.alnughnugh/vue-datatable vue@2 axios
 ```
 
-### **Make an instance from PostGrid class and return the collection**
+```vue
+<template>
+    <data-table :config="{ url: '/products/grid' }" :columns="columns" />
+</template>
 
-```php
-// app/Http/Controller/PostController.php
+<script>
+import DataTable from '@yazan.alnughnugh/vue-datatable';
 
-public function all(Request $request)
-{
-  $posts = (new PostGrid())->render();
-
-  return ['success' => true, 'collection' => $posts];
-
-}
-
+export default {
+    components: { DataTable },
+    data: () => ({
+        columns: [{ column: 'name', label: 'Name', sort: { sortable: true } }],
+    }),
+};
+</script>
 ```
 
-### **use the data-table component in your blade**
+The component posts `search`, `perPage`, `sort` and `select` to `config.url`. Return a Laravel paginator under `collection` with `data`, `total`, `from`, `to`, `prev_page_url` and `next_page_url`. Each row needs a unique `id`.
 
-```html
-// resources/posts/index.blade.php
-   <data-table
-       :config="{
-       url: `/posts/all?page=1`,
-           },
-       }":columns="[
-       {
-       label: 'ID',
-       column: 'id',
-       show: true,
-           sort:{
-             sortable: false,
-             sortColumn: 'id',
-           },
-      },
-       {
-       label: 'Title',
-       column: 'title',
-        show: true,
-           sort:{
-            sortable: true,
-            sortColumn: 'title',
-            sortDir: 'asc',
-           },
-      },
-      {
-       label: 'CreatedAt',
-       column: 'created_at',
-       show: true,
-            sort:{
-               sortable: true,
-               sortColumn: 'created_at',
-               sortDir: 'asc',
-            },
-      },
-      {
-       label: 'UpdatedAt',
-       column: 'updated_at',
-       show: true,
-            sort:{
-               sortable: true,
-               sortColumn: 'updated_at',
-               sortDir: 'asc',
-            },
-      },
-       ]
-       "></data-table>
-```
+- Pass `perPage.counts` to set available page sizes, or `perPage.show: false` to hide the selector.
+- Pass `filters.selection.data` with entries containing `label`, `rows`, `column` for the display field, and optional `searchColumn`, `type`, and `relation`.
+- Set `config.toolbar.delete.url` to enable bulk deletion. It receives a DELETE request with `{ list: [id, ...] }`.
+- Use the `actions` scoped slot and its `row` prop for row actions. The legacy `row.action` array accepts `[html, visible]` pairs. Supply only trusted HTML to that field.
+- Listen for `load-error` and `delete-error` for application-specific error handling.
+
+If you use Tailwind CSS, include this package's Vue files in its content scan. Validate and authorize grid requests and delete operations on the server.
+
+Run `npm test` with Node.js 22 or newer.

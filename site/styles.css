@@ -72,13 +72,6 @@ nav a:hover { color: var(--accent); text-decoration: underline; }
 #demo-body p { font-size: .9rem; }
 #demo-body progress { max-width: 7rem; accent-color: var(--accent); }
 .demo-stack > * + * { margin-top: .65rem; }
-.vue-demo table { margin-block: .65rem; }
-.vue-demo tr > :first-child { width: 6.25rem; }
-.vue-demo nav { display: flex; flex-wrap: wrap; align-items: center; margin-top: .65rem; gap: .35rem; font-size: .85rem; }
-.vue-demo .overflow-x-auto, .table-scroll { overflow-x: auto; }
-.vue-demo .flex-wrap { display: flex; gap: .45rem .65rem; align-items: center; }
-.vue-demo .flex-wrap label { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
-.upload-demo section { margin-top: .7rem; }
 .upload-demo section > div { display: flex; flex-wrap: wrap; gap: .4rem; }
 .upload-demo section > label { display: grid; gap: .4rem; border: 1px dashed #b8c2d4; border-radius: .55rem; padding: .65rem; background: var(--paper); }
 .upload-demo ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .45rem; }
@@ -125,4 +118,145 @@ footer p { margin: 0; color: var(--muted); }
   .wrap { width: calc(100% - 1.5rem); }
   .demo-head, #demo-body { padding-inline: .75rem; }
   h1 { font-size: 2.75rem; }
+}
+
+/* Inventory playground */
+#demo-body .vue-demo { container-type: inline-size; }
+#demo-body .vue-demo > .flex {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) auto;
+  align-items: end;
+  gap: 1rem .75rem;
+}
+#demo-body .vue-demo > .flex > :is(p, .overflow-x-auto, nav) { grid-column: 1 / -1; }
+#demo-body .vue-demo > .flex > label, #demo-body .vue-demo .flex-wrap > label {
+  display: grid;
+  align-content: end;
+  min-width: 0;
+  gap: .3rem;
+  color: var(--ink);
+  font-size: .81rem;
+  font-weight: 650;
+}
+#demo-body .vue-demo input[type=search], #demo-body .vue-demo select {
+  width: 100%;
+  min-height: 2.5rem;
+  border-color: #c6d1ce;
+  border-radius: .45rem;
+  padding-inline: .6rem;
+  font-size: .87rem;
+  font-weight: 500;
+}
+#demo-body .vue-demo input[type=search] { background: #f6faf8; }
+#demo-body .vue-demo .flex-wrap:not(nav) {
+  display: flex;
+  align-items: end;
+  gap: .65rem;
+}
+#demo-body .vue-demo .flex-wrap:not(nav) > label:last-child { min-width: 7rem; }
+#demo-body .vue-demo .flex-wrap:not(nav) > button {
+  order: 1;
+  min-height: 2.5rem;
+  white-space: nowrap;
+  border-color: #ead1cc;
+  color: #a1352e;
+  background: #fff8f6;
+}
+#demo-body .vue-demo .flex-wrap:not(nav) > button:not(:disabled):hover { background: #fce8e4; }
+
+#demo-body .vue-demo .overflow-x-auto {
+  overflow-x: auto;
+  border: 1px solid #d9e4df;
+  border-radius: .65rem;
+}
+#demo-body .vue-demo table { margin: 0; font-size: .9rem; }
+#demo-body .vue-demo :is(th, td) {
+  padding: .78rem .75rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #e3ebe7;
+}
+#demo-body .vue-demo thead {
+  background: #eff6f2;
+  color: #394f49;
+  font-size: .79rem;
+}
+#demo-body .vue-demo tbody tr:last-child td { border-bottom: 0; }
+#demo-body .vue-demo tbody tr:nth-child(even) { background: #fafcfb; }
+#demo-body .vue-demo tbody tr:hover { background: #f1f8f4; }
+#demo-body .vue-demo tbody tr:has(input:checked) { background: #e3f3ea; }
+#demo-body .vue-demo tr > :first-child {
+  width: 2.9rem;
+  text-align: center;
+  padding-inline: .65rem;
+}
+#demo-body .vue-demo th:first-child label { font-size: 0; }
+#demo-body .vue-demo input[type=checkbox] {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+/* The sample inventory uses bulk actions. */
+#demo-body .vue-demo tr > :last-child { display: none; }
+#demo-body .vue-demo tbody td:nth-child(2) { font-weight: 650; color: var(--ink); }
+#demo-body .vue-demo tbody td:nth-child(3) { color: var(--muted); }
+#demo-body .vue-demo tr > :nth-child(4) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#demo-body .vue-demo th button {
+  color: inherit;
+  border: 0;
+  padding: .25rem .35rem;
+  margin-inline: -.35rem;
+  background: transparent;
+  min-height: 1.9rem;
+  font-size: inherit;
+  text-decoration: underline dotted #78958b;
+  text-underline-offset: .24em;
+}
+#demo-body .vue-demo th button:hover,
+#demo-body .vue-demo th button:focus-visible {
+  color: var(--accent);
+  background: #dcece3;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#demo-body .vue-demo nav[aria-label=Pagination] {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+#demo-body .vue-demo nav > span { margin-inline: .2rem; }
+#demo-body .vue-demo p[role=status] {
+  margin: 0;
+  padding: .6rem .75rem;
+  border-radius: .45rem;
+  background: #edf6f1;
+}
+
+@container (max-width: 29rem) {
+  #demo-body .vue-demo > .flex { grid-template-columns: minmax(0, 1fr); }
+  #demo-body .vue-demo .flex-wrap:not(nav) {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) auto;
+    gap: .45rem;
+  }
+  #demo-body .vue-demo .flex-wrap:not(nav) > label:last-child { min-width: 0; }
+  #demo-body .vue-demo :is(th, td) { padding: .68rem .45rem; }
+  #demo-body .vue-demo tr > :first-child { width: 2.25rem; padding-inline: .4rem; }
+  #demo-body .vue-demo table { font-size: .84rem; }
+}
+@container (max-width: 22rem) {
+  #demo-body .vue-demo .flex-wrap:not(nav) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #demo-body .vue-demo .flex-wrap:not(nav) > button { grid-column: 1 / -1; justify-self: start; }
 }

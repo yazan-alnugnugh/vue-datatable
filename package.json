@@ -1,24 +1,32 @@
 {
-  "name": "@yazan.alnughnugh/vue-datatable",
-  "version": "2.0.4",
-  "description": "This datatable to make your programming more easy ",
-  "main": "Index.vue",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/yazan-alnugnugh/vue-datatable.git"
-  },
-  "keywords": [
-    "vuejs",
-    "javascript",
-    "laravel"
-  ],
-  "author": "Yazan Alnughnugh",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/yazan-alnugnugh/vue-datatable/issues"
-  },
-  "homepage": "https://github.com/yazan-alnugnugh/vue-datatable#readme"
+    "name":  "@yazan.alnughnugh/vue-datatable",
+    "version":  "2.1.0",
+    "description":  "Laravel and Vue packages to create Data Table",
+    "main":  "index.vue",
+    "scripts":  {
+                    "test":  "node --test"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/yazan-alnugnugh/vue-datatable.git"
+                   },
+    "keywords":  [
+                     "vuejs",
+                     "javascript",
+                     "laravel"
+                 ],
+    "author":  "Yazan Alnughnugh",
+    "license":  "MIT",
+    "bugs":  {
+                 "url":  "https://github.com/yazan-alnugnugh/vue-datatable/issues"
+             },
+    "homepage":  "https://github.com/yazan-alnugnugh/vue-datatable#readme",
+    "peerDependencies":  {
+                             "vue":  "^2.6.14",
+                             "axios":  "^1.0.0"
+                         },
+    "files":  [
+                  "*.vue",
+                  "src/"
+              ]
 }

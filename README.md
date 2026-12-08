@@ -1,9 +1,19 @@
 # Vue Datatable
 
+[![Documentation](https://img.shields.io/badge/documentation-GitHub%20Pages-2854a5)](https://yazan-alnugnugh.github.io/vue-datatable/)
+[![GitHub tag](https://img.shields.io/github/v/tag/yazan-alnugnugh/vue-datatable?sort=semver&label=GitHub%20tag)](https://github.com/yazan-alnugnugh/vue-datatable/tags)
+[![Build and tests](https://github.com/yazan-alnugnugh/vue-datatable/actions/workflows/tests.yml/badge.svg)](https://github.com/yazan-alnugnugh/vue-datatable/actions/workflows/tests.yml)
+[![npm version](https://img.shields.io/npm/v/@yazan.alnughnugh/vue-datatable)](https://www.npmjs.com/package/@yazan.alnughnugh/vue-datatable)
+[![npm downloads per month](https://img.shields.io/npm/dm/@yazan.alnughnugh/vue-datatable)](https://www.npmjs.com/package/@yazan.alnughnugh/vue-datatable)
+[![MIT license](https://img.shields.io/badge/license-MIT-slate)](https://github.com/yazan-alnugnugh/vue-datatable/blob/master/LICENSE)
+
+[Documentation and interactive playground](https://yazan-alnugnugh.github.io/vue-datatable/)
+
 A Vue 2 component for server-side search, sorting, pagination, selection and deletion. Use a bundler with Vue single-file component support.
 
 ```sh
-npm install @yazan.alnughnugh/vue-datatable vue@2 axios
+npm install vue@2.7 axios@1
+npm install github:yazan-alnugnugh/vue-datatable#v2.1.0
 ```
 
 ```vue

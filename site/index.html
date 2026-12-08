@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vue Datatable | Documentation &amp; demo</title>
+  <meta name="description" content="Add searchable, sortable, paginated tables to your Vue app. Connect a Laravel endpoint or any API that returns the same paginator shape.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./controls.js"></script>
+  <script type="module" src="./demo.js"></script>
+</head>
+<body style="--accent:#08674d;--panel:#e2f5ec">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">VD</span>Vue Datatable</a>
+    <nav aria-label="Main navigation"><a href="#demo">Playground</a><a href="#install">Documentation</a><a href="https://github.com/yazan-alnugnugh/vue-datatable">GitHub</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="hero"><div class="wrap hero-grid">
+      <div class="hero-copy"><p class="track">Vue 2 · Server-side tables</p><h1>Explore server-side data in Vue.</h1>
+        <p class="lede">Add searchable, sortable, paginated tables to your Vue app. Connect a Laravel endpoint or any API that returns the same paginator shape.</p><a class="cta" href="#install">Get started</a>
+        <div class="hero-install"><code>npm install github:yazan-alnugnugh/vue-datatable#v2.1.0</code><button type="button" aria-label="Copy installation command">Copy</button></div>
+        <div class="badges" aria-label="Package status"><a href="https://github.com/yazan-alnugnugh/vue-datatable/tags"><img src="https://img.shields.io/github/v/tag/yazan-alnugnugh/vue-datatable?sort=semver&amp;label=GitHub%20tag" alt="GitHub tag" height="20"></a><a href="https://github.com/yazan-alnugnugh/vue-datatable/actions/workflows/tests.yml"><img src="https://github.com/yazan-alnugnugh/vue-datatable/actions/workflows/tests.yml/badge.svg" alt="Build and tests" height="20"></a><a href="https://www.npmjs.com/package/@yazan.alnughnugh/vue-datatable"><img src="https://img.shields.io/npm/v/@yazan.alnughnugh/vue-datatable" alt="npm version" height="20"></a><a href="https://www.npmjs.com/package/@yazan.alnughnugh/vue-datatable"><img src="https://img.shields.io/npm/dm/@yazan.alnughnugh/vue-datatable" alt="npm downloads per month" height="20"></a><a href="https://github.com/yazan-alnugnugh/vue-datatable/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-slate" alt="MIT license" height="20"></a></div>
+      </div>
+      <section class="demo-panel" id="demo" aria-labelledby="demo-title"><div class="demo-head">
+        <h2 id="demo-title">Inventory table</h2><p>Uses the real Vue component with a simulated API. Search, sort, paginate, or remove demo records.</p></div>
+        <div id="demo-body" class="demo"><div class="vue-demo"><div id="vue-demo"></div></div><noscript>Enable JavaScript to use the table playground.</noscript></div>
+      </section>
+    </div></div>
+    <div class="wrap doc-layout"><nav class="section-nav" aria-label="In this guide"><strong>In this guide</strong><ul><li><a href="#install">Installation</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#props">Props and events</a></li><li><a href="#backend">Backend contract</a></li><li><a href="#actions">Row and bulk actions</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+      <div class="article">
+<section id="install"><h2>Installation</h2>
+<p>This release supports Vue 2.6.14 and later Vue 2 releases, with Axios 1. Use a bundler configured to compile Vue 2 single-file components. Install the exact GitHub tag to get the version shown in this guide. On npm, check the registry badge for the currently available version.</p>
+<div class="snippet"><span>Terminal · Vue 2 project</span><pre><code>npm install vue@2.7 axios@1
+npm install github:yazan-alnugnugh/vue-datatable#v2.1.0</code></pre></div>
+<p>In a Vue 2.6 project with vue-loader, keep <code>vue-template-compiler</code> on the same version as <code>vue</code>. For Vue 2.7 and Vite, use <code>@vitejs/plugin-vue2</code>. If you use Tailwind, add the package’s Vue files to your content scan so their utility classes are generated.</p></section>
+
+<section id="quick-start"><h2>Quick start</h2>
+<div class="snippet"><span>Vue · Products.vue</span><pre><code>&lt;template&gt;
+    &lt;data-table :config=&quot;config&quot; :columns=&quot;columns&quot; :per-page=&quot;perPage&quot;
+        @load-error=&quot;handleLoadError&quot; /&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import DataTable from '@yazan.alnughnugh/vue-datatable';
+
+export default {
+    components: { DataTable },
+    data() {
+        return {
+            config: { url: '/products/grid', search: { show: true } },
+            columns: [
+                { column: 'name', label: 'Product', sort: { sortable: true } },
+                { column: 'status', label: 'Status' },
+            ],
+            perPage: { counts: [10, 25, 50] },
+        };
+    },
+    methods: {
+        handleLoadError(error) {
+            // Send the error to your application's reporting service.
+            console.error('Could not load the product grid', error);
+        },
+    },
+};
+&lt;/script&gt;</code></pre></div>
+<p>Each row needs a unique <code>id</code>. A column without <code>sort</code> renders a plain heading. The component debounces search, discards outdated responses, and clears the current selection after a new page loads.</p></section>
+
+<section id="props"><h2>Props and events</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Prop</th><th scope="col">Options</th></tr></thead><tbody>
+<tr><td><code>config</code></td><td><code>url</code> is the data endpoint. Set <code>search.show</code> to false to hide search. Set <code>toolbar.show</code> to false to hide the bulk delete control.</td></tr>
+<tr><td><code>columns</code></td><td>Each entry has <code>column</code> and <code>label</code>. Use <code>show: false</code> to hide it. To enable sorting, supply <code>sort</code>, with optional <code>sortColumn</code>, <code>sortDir</code>, and <code>type</code>. Relational sorting can also forward <code>table</code>, <code>foreign_key</code>, and <code>primary</code>.</td></tr>
+<tr><td><code>perPage</code></td><td><code>counts</code> supplies numeric options and the first option becomes the initial size. Set <code>show: false</code> to hide the selector.</td></tr>
+<tr><td><code>filters</code></td><td>Provide <code>selection.data</code>. Each filter has a <code>label</code>, option <code>rows</code>, and a display <code>column</code>. Use <code>searchColumn</code> to choose which field is sent to the API, and optionally set <code>type</code> and <code>relation</code>.</td></tr>
+</tbody></table></div>
+<div class="snippet"><span>JavaScript · Filter configuration</span><pre><code>filters: {
+  selection: {
+    data: [{
+      label: 'Availability',
+      type: 'normal',
+      column: 'label',
+      searchColumn: 'in_stock',
+      rows: [{ id: 0, label: 'Sold out' }, { id: 1, label: 'In stock' }],
+    }],
+  },
+}</code></pre></div>
+<p>Listen for <code>load-error</code> on network or response errors and <code>delete-error</code> if a delete fails. Event callbacks receive the original error.</p></section>
+
+<section id="backend"><h2>Backend contract</h2>
+<p>The client POSTs <code>search</code>, <code>perPage</code>, <code>sort</code>, and <code>select</code>. It follows the page URLs returned by your API using the same request body. Return those URLs pointing to your grid endpoint and preserve the Laravel paginator field names.</p>
+<div class="snippet"><span>JSON · Minimal paginated response</span><pre><code>{
+  &quot;collection&quot;: {
+    &quot;data&quot;: [{ &quot;id&quot;: 1, &quot;name&quot;: &quot;Notebook&quot;, &quot;status&quot;: &quot;In stock&quot; }],
+    &quot;from&quot;: 1,
+    &quot;to&quot;: 1,
+    &quot;total&quot;: 11,
+    &quot;per_page&quot;: 1,
+    &quot;prev_page_url&quot;: null,
+    &quot;next_page_url&quot;: &quot;/products/grid?page=2&quot;
+  }
+}</code></pre></div>
+<p><a href="https://yazan-alnugnugh.github.io/laravel-datatable/#quick-start">Laravel Datatable’s quick start</a> shows a compatible route with validation and authorization. Apply the same controls if your server uses another framework.</p></section>
+
+<section id="actions"><h2>Row actions and bulk deletion</h2>
+<p>Use the <code>actions</code> scoped slot to pass a row into your own component or route. It exposes <code>row</code>.</p>
+<div class="snippet"><span>Vue · Scoped row actions</span><pre><code>&lt;data-table :config=&quot;config&quot; :columns=&quot;columns&quot;&gt;
+    &lt;template #actions=&quot;{ row }&quot;&gt;
+        &lt;a :href=&quot;'/products/' + row.id + '/edit'&quot;&gt;Edit&lt;/a&gt;
+    &lt;/template&gt;
+&lt;/data-table&gt;</code></pre></div>
+<p>Set <code>config.toolbar.delete.url</code> to enable bulk deletion. The endpoint receives a DELETE request with <code>{ "list": [1, 2] }</code>, and may return a JSON <code>message</code>. Authorize each requested record before deleting. Legacy <code>row.action</code> entries are <code>[html, visible]</code> pairs rendered as HTML. Only pass server-trusted HTML.</p></section>
+
+<section id="troubleshooting"><h2>Troubleshooting</h2>
+<ul>
+<li><strong>Module or compiler error.</strong> Check that Vue 2 and your SFC compiler match. Install the GitHub tag if the npm registry serves an older manifest.</li>
+<li><strong>Table stays empty.</strong> Inspect the POST route and verify <code>collection.data</code> is an array. For Laravel web routes, configure session cookies and CSRF as your application requires.</li>
+<li><strong>Pagination buttons are disabled.</strong> Populate <code>prev_page_url</code> and <code>next_page_url</code> whenever the related page exists.</li>
+<li><strong>Run the tests.</strong> Use Node.js 22 or newer and run <code>npm test</code> in the repository checkout.</li>
+</ul></section></div>
+    </div>
+  </main>
+  <footer><div class="wrap"><p>Open-source packages by Yazan Alnughnugh</p><nav aria-label="Related packages"><a href="https://yazan-alnugnugh.github.io/laravel-datatable/">Laravel Datatable</a><a href="https://yazan-alnugnugh.github.io/laravel-settings/">Laravel Settings</a><a href="https://yazan-alnugnugh.github.io/file-upload/">Vue File Upload</a></nav></div></footer>
+</body>
+</html>

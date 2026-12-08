@@ -72,6 +72,8 @@ nav a:hover { color: var(--accent); text-decoration: underline; }
 #demo-body p { font-size: .9rem; }
 #demo-body progress { max-width: 7rem; accent-color: var(--accent); }
 .demo-stack > * + * { margin-top: .65rem; }
+.table-scroll { overflow-x: auto; }
+.upload-demo section { margin-top: .7rem; }
 .upload-demo section > div { display: flex; flex-wrap: wrap; gap: .4rem; }
 .upload-demo section > label { display: grid; gap: .4rem; border: 1px dashed #b8c2d4; border-radius: .55rem; padding: .65rem; background: var(--paper); }
 .upload-demo ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .45rem; }
